@@ -1,0 +1,60 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<title>LEGLESS — VR Monkey Horror</title>
+<style>
+  html,body{margin:0;height:100%;background:#050806;color:#d8e8d0;font-family:system-ui,sans-serif;overflow:hidden}
+  canvas{display:block}
+  #menu{position:fixed;inset:0;overflow:auto;background:rgba(5,8,6,.9);padding:24px;box-sizing:border-box}
+  #menu .box{max-width:780px;margin:0 auto}
+  h1{font-size:44px;letter-spacing:6px;margin:0 0 4px;color:#c7ff6a;text-shadow:0 0 18px #3a7a10}
+  .sub{opacity:.7;margin-bottom:18px}
+  input[type=text]{background:#101810;border:1px solid #2e4a2a;color:#e8ffe0;padding:10px;border-radius:8px;font-size:16px;margin:0 8px 8px 0}
+  button.btn{background:#3a7a10;color:#fff;border:0;border-radius:8px;padding:10px 16px;font-size:15px;cursor:pointer;margin:0 8px 8px 0}
+  button.btn:disabled{background:#2a3a28;color:#7a8a78;cursor:default}
+  button.alt{background:#5a2020}
+  button.tab{background:#16221a;color:#cde;border:1px solid #2e4a2a;border-radius:8px;padding:8px 14px;cursor:pointer;margin:0 6px 6px 0}
+  button.tab.on{background:#2f5a1a;border-color:#c7ff6a}
+  #profile{margin:12px 0;font-size:15px;color:#ffd866}
+  #shop{display:grid;grid-template-columns:repeat(auto-fit,minmax(170px,1fr));gap:10px;margin:8px 0 16px}
+  .card{background:#0e1610;border:1px solid #2e4a2a;border-radius:10px;padding:12px;font-size:14px}
+  .card.sel{border-color:#c7ff6a;box-shadow:0 0 12px #3a7a1088}
+  .card b{font-size:16px;color:#ff9a6a}
+  .card .st{opacity:.75;font-size:12px;margin:4px 0 8px}
+  #status{margin:10px 0;min-height:22px;color:#ffb0a0}
+  .help{font-size:13px;opacity:.78;line-height:1.55;margin-top:14px}
+  label{display:inline-block;margin:0 12px 8px 0}
+</style>
+<script type="importmap">
+{"imports":{
+  "three":"https://cdn.jsdelivr.net/npm/three@0.160.0/build/three.module.js",
+  "three/addons/":"https://cdn.jsdelivr.net/npm/three@0.160.0/examples/jsm/"
+}}
+</script>
+<script src="maps.js"></script>
+</head>
+<body>
+<div id="menu"><div class="box">
+  <h1>LEGLESS</h1>
+  <div class="sub">You're a monkey with no legs. Open hands are all you have. Something is hunting you — or you are the something.</div>
+  <input id="name" type="text" maxlength="14" placeholder="Your name">
+  <input id="room" type="text" maxlength="6" placeholder="Lobby code (blank = quick play)">
+  <label><input id="want" type="checkbox"> I want to be the monster</label>
+  <div id="profile"></div>
+  <div id="tabs"></div>
+  <div id="shop"></div>
+  <button class="btn" id="play">Join lobby</button>
+  <button class="btn alt" id="desk" style="display:none">Play on desktop (WASD + mouse)</button>
+  <div id="status"></div>
+  <div class="help">
+    <b>VR controls (Gorilla Tag style):</b> stand up and use your arms. When a hand touches the ground, a wall, a tree or a desk, <b>push or pull against it and you move the opposite way</b> — swing your arms alternately to run, slam both hands down to jump, let go of a wall to launch. Gravity is on, so keep a hand planted or you fall. Right thumbstick turns. As the monster, press <b>trigger</b> to dash.<br>
+    <b>Lobby:</b> touch a glowing map orb to vote. The first touch starts a 20-second vote; everyone else can vote or not. Most votes wins.<br>
+    <b>Monkeys:</b> survive until the timer ends. <b>Monster:</b> touch every monkey. Surviving rounds levels you up. Max 20 players per lobby.<br>
+    <b>Desktop test mode:</b> WASD move, drag mouse to look, Space dash, Esc menu.
+  </div>
+</div></div>
+<script type="module" src="game.js"></script>
+</body>
+</html>
